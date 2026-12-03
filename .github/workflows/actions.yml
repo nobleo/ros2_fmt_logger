@@ -34,11 +34,12 @@ jobs:
           - jazzy
           - kilted
           - lyrical
-          - rolling
         ROS_REPO:
           - main
         include:
+          # Rolling on Ubuntu resolute is only published to the testing repo
           - ROS_DISTRO: rolling
+            ROS_REPO: testing
             allow_failure: true
     continue-on-error: ${{ matrix.allow_failure || false }}
     env:
